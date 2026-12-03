@@ -73,6 +73,18 @@
   .feat p { margin: 0; color: var(--muted); font-size: 15px; }
   .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #fff4e0; color: #a15c00; margin-left: 6px; vertical-align: 2px; }
 
+  .ws { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ws-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .ws-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .ws-head .ic { width: 40px; height: 40px; border-radius: 10px; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; }
+  .ws-head .ic svg { width: 21px; height: 21px; }
+  .badge { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: var(--canvas); color: var(--muted); border: 1px solid var(--line); }
+  .ws-card h3 { margin: 0 0 6px; font-size: 17px; }
+  .ws-card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .ws-points { margin: 32px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .ws-points li { position: relative; padding-left: 28px; color: var(--fg); font-size: 15px; }
+  .ws-points li::before { content: ""; position: absolute; left: 0; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--blue-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/10px no-repeat; }
+
   /* Gallery */
   .alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .tour { display: grid; gap: 64px; }
@@ -110,6 +122,7 @@
 
   @media (max-width: 900px) {
     .steps, .tech { grid-template-columns: repeat(2, 1fr); }
+    .ws { grid-template-columns: 1fr; }
     .features, .thumbs { grid-template-columns: 1fr 1fr; }
     .tour-item, .tour-item:nth-child(even) { grid-template-columns: 1fr; gap: 20px; }
     .tour-item:nth-child(even) .txt { order: 0; }
@@ -130,6 +143,7 @@
     <ul>
       <li><a href="#ablauf">Ablauf</a></li>
       <li><a href="#funktionen">Funktionen</a></li>
+      <li><a href="#grosshandel">Großhandel</a></li>
       <li><a href="#rundgang">Rundgang</a></li>
       <li><a href="#technik">Technik</a></li>
     </ul>
@@ -177,10 +191,40 @@
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h4"/></svg></div><h3>Mehrstufige Kalkulation</h3><p>Stundensätze je Rolle, Materialaufschlag auch je Warengruppe, Lohnzuschlag sowie BGK, AGK und Wagnis &amp; Gewinn als Firmenvorgabe.</p></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/><path d="M9 13h6M9 17h4"/></svg></div><h3>PDF-Angebot &amp; GAEB X84</h3><p>Versandfertige A4-Angebote als PDF und eine X84-Angebotsdatei in der Struktur des importierten Leistungsverzeichnisses.</p></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>Freie Angebote &amp; Kunden</h3><p>Kundenstamm mit Ansprechpartnern, Angebote ohne Ausschreibung, Vorlagen, Varianten, Nachfass-Termine und Online-Annahme per Link.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="m3 13 9 5 9-5M3 18l9 5 9-5"/></svg></div><h3>Artikelstamm &amp; Leistungen</h3><p>Import per CSV und DATANORM, Montagezeiten je Artikel und wiederkehrende Leistungen wie „Heizkörper tauschen“ mit einem Klick ins Angebot.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="m3 13 9 5 9-5M3 18l9 5 9-5"/></svg></div><h3>Artikelstamm &amp; Leistungen</h3><p>Import per CSV, DATANORM oder direkt vom Großhändler, Montagezeiten je Artikel und wiederkehrende Leistungen wie „Heizkörper tauschen“ mit einem Klick ins Angebot.</p></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg></div><h3>Auswertung &amp; Auslastung</h3><p>Zuschlagsquote, Abstand zum Zuschlagspreis und Montagestunden je Monat gegen die Kapazität des Teams.</p></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-5 3.6 1.9 5.8L12 14.6l-4.9 3.6L9 12.4 4 8.8h6.1Z"/></svg></div><h3>KI-Zuordnung <span class="tag">Premium</span></h3><p>Optional wählt ein Sprachmodell aus den besten Treffern den passenden Artikel, als Vorschlag mit Begründung. Eigener API-Key, mehrere Anbieter.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="grosshandel">
+  <div class="wrap">
+    <div class="eyebrow">Großhandel</div>
+    <h2>Direkt mit Ihrem Großhändler verbunden</h2>
+    <p class="sub">Artikel, Ihre Einkaufskonditionen und Bestellungen kommen dorthin, wo kalkuliert wird. Welcher Weg möglich ist, hängt vom Großhändler ab. TechKalk unterstützt mehrere Wege nebeneinander.</p>
+    <div class="ws">
+      <div class="ws-card">
+        <div class="ws-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg></div><span class="badge">je nach Großhändler</span></div>
+        <h3>Direkte API-Anbindung</h3>
+        <p>Bietet der Großhändler eine Schnittstelle an, gleicht TechKalk den Artikelstamm direkt ab und schlägt einzelne Artikel bei Bedarf nach. Preise kommen mit Ihren eigenen Konditionen, ohne Dateien hin und her zu schieben.</p>
+      </div>
+      <div class="ws-card">
+        <div class="ws-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></svg></div><span class="badge">IDS Connect</span></div>
+        <h3>Shop-Anbindung mit Warenkorb</h3>
+        <p>Aus der Kalkulation heraus den Online-Shop des Großhändlers öffnen, Artikel auswählen und den Warenkorb samt Preisen zurück ins Angebot übernehmen. Nach dem Auftrag wird das Material mit einem Klick als Warenkorb an den Shop gesendet.</p>
+      </div>
+      <div class="ws-card">
+        <div class="ws-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/><path d="M9 13h6M9 17h6"/></svg></div><span class="badge">für jeden Großhändler</span></div>
+        <h3>DATANORM und CSV</h3>
+        <p>Wo es keine Schnittstelle gibt, funktioniert der klassische Weg immer: Preisdateien im DATANORM-Format oder als CSV importieren. Montagezeiten lassen sich zusätzlich nachladen.</p>
+      </div>
+    </div>
+    <ul class="ws-points">
+      <li>Zugangsdaten werden je Firma verschlüsselt gespeichert und nie im Klartext angezeigt.</li>
+      <li>Jeder Betrieb nutzt seine eigenen Konten und Konditionen. Daten anderer Firmen sind strikt getrennt.</li>
+      <li>Abgeglichene Artikel stehen sofort für das automatische Produktmatching im Leistungsverzeichnis bereit.</li>
+    </ul>
   </div>
 </section>
 
