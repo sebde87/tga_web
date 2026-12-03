@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechKalk – Angebotskalkulation für Gebäudetechnik</title>
+<meta name="description" content="TechKalk: Ausschreibungen finden, GAEB-Leistungsverzeichnisse importieren, Positionen automatisch mit Artikeln verknüpfen und Angebote für SHK- und Elektrobetriebe in Minuten kalkulieren.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='white' text-anchor='middle'%3ETK%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --navy: #0b1426;
+    --navy-2: #13203a;
+    --blue: #2563eb;
+    --blue-soft: #e8efff;
+    --fg: #0f172a;
+    --muted: #55627a;
+    --line: #e3e8f0;
+    --canvas: #f4f6fa;
+    --surface: #ffffff;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--canvas); color: var(--fg);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 20; background: rgba(11,20,38,.92); backdrop-filter: blur(8px); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: 18px; }
+  .logo { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg,#3b82f6,#1d4ed8); display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #fff; }
+  .nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
+  .nav ul a { color: #c4cde0; font-size: 15px; }
+  .nav ul a:hover { color: #fff; }
+
+  /* Hero */
+  .hero { background: radial-gradient(1200px 500px at 80% -10%, #1e3a8a 0%, transparent 60%), var(--navy); color: #fff; padding: 80px 0 0; overflow: hidden; }
+  .hero h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.1; margin: 0 0 18px; letter-spacing: -.02em; max-width: 760px; }
+  .hero p.lead { font-size: 19px; color: #c4cde0; max-width: 640px; margin: 0 0 30px; }
+  .pill { display: inline-block; font-size: 13px; padding: 5px 12px; border-radius: 99px; background: rgba(59,130,246,.18); color: #93b4ff; margin-bottom: 18px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; }
+  .btn.primary { background: var(--blue); color: #fff; }
+  .btn.primary:hover { background: #1d4ed8; }
+  .btn.ghost { border: 1px solid rgba(255,255,255,.25); color: #fff; }
+  .btn.ghost:hover { background: rgba(255,255,255,.08); }
+  .hero-shot { margin-top: 56px; border-radius: 14px 14px 0 0; overflow: hidden; box-shadow: 0 -10px 60px rgba(37,99,235,.35); border: 1px solid rgba(255,255,255,.1); border-bottom: 0; }
+
+  section { padding: 84px 0; }
+  .eyebrow { color: var(--blue); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+  h2 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.2; margin: 0 0 14px; letter-spacing: -.015em; }
+  .sub { color: var(--muted); font-size: 18px; max-width: 700px; margin: 0 0 44px; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
+  .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); font-weight: 700; margin-bottom: 14px; }
+  .step h3 { margin: 0 0 6px; font-size: 17px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* Features */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .feat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .feat .ic { width: 40px; height: 40px; border-radius: 10px; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; margin-bottom: 14px; }
+  .feat .ic svg { width: 21px; height: 21px; }
+  .feat h3 { margin: 0 0 6px; font-size: 17px; }
+  .feat p { margin: 0; color: var(--muted); font-size: 15px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #fff4e0; color: #a15c00; margin-left: 6px; vertical-align: 2px; }
+
+  /* Gallery */
+  .alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .tour { display: grid; gap: 64px; }
+  .tour-item { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; align-items: center; }
+  .tour-item:nth-child(even) { grid-template-columns: 1.6fr 1fr; }
+  .tour-item:nth-child(even) .txt { order: 2; }
+  .tour-item h3 { font-size: 22px; margin: 0 0 10px; }
+  .tour-item p { color: var(--muted); margin: 0 0 12px; }
+  .tour-item ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+  .tour-item li { margin: 4px 0; }
+  .shot { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 20px 50px -20px rgba(15,23,42,.35); cursor: zoom-in; background: var(--canvas); padding: 0; }
+  .shot img { width: 100%; height: auto; }
+
+  .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 64px; }
+  .thumbs figure { margin: 0; }
+  .thumbs figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+  /* Tech */
+  .tech { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .tech div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .tech b { display: block; font-size: 13px; color: var(--blue); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .tech span { color: var(--muted); font-size: 15px; }
+
+  .note { margin-top: 40px; padding: 16px 20px; border-radius: 12px; background: var(--blue-soft); color: #1e3a8a; font-size: 15px; }
+
+  footer { background: var(--navy); color: #8f9bb3; padding: 36px 0; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: #c4cde0; }
+
+  /* Lightbox */
+  dialog { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; }
+  dialog::backdrop { background: rgba(5,10,20,.85); }
+  dialog img { max-width: 96vw; max-height: 90vh; border-radius: 10px; }
+  dialog p { color: #e2e8f0; text-align: center; margin: 10px 0 0; font-size: 15px; }
+
+  @media (max-width: 900px) {
+    .steps, .tech { grid-template-columns: repeat(2, 1fr); }
+    .features, .thumbs { grid-template-columns: 1fr 1fr; }
+    .tour-item, .tour-item:nth-child(even) { grid-template-columns: 1fr; gap: 20px; }
+    .tour-item:nth-child(even) .txt { order: 0; }
+    .nav ul { display: none; }
+  }
+  @media (max-width: 560px) {
+    .steps, .tech, .features, .thumbs { grid-template-columns: 1fr; }
+    section { padding: 60px 0; }
+    .wrap { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo">TK</span>TechKalk</a>
+    <ul>
+      <li><a href="#ablauf">Ablauf</a></li>
+      <li><a href="#funktionen">Funktionen</a></li>
+      <li><a href="#rundgang">Rundgang</a></li>
+      <li><a href="#technik">Technik</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="pill">Für SHK- und Elektro-Fachbetriebe</span>
+    <h1>Angebote für Gebäudetechnik – schneller kalkuliert.</h1>
+    <p class="lead">TechKalk findet passende Ausschreibungen, liest GAEB-Leistungsverzeichnisse ein, verknüpft jede Position mit Ihrem Artikelstamm und rechnet Material, Montagezeit und Zuschläge zu einem versandfertigen Angebot.</p>
+    <div class="cta">
+      <a class="btn primary" href="#rundgang">Rundgang ansehen</a>
+      <a class="btn ghost" href="#funktionen">Alle Funktionen</a>
+    </div>
+    <div class="hero-shot">
+      <img src="screenshots/dashboard.webp" width="1920" height="1200" alt="Dashboard von TechKalk mit Kennzahlen, neuesten Ausschreibungen und anstehenden Fristen">
+    </div>
+  </div>
+</header>
+
+<section id="ablauf">
+  <div class="wrap">
+    <div class="eyebrow">So funktioniert's</div>
+    <h2>Von der Ausschreibung zum Angebot in vier Schritten</h2>
+    <p class="sub">Die Arbeit, die bisher Abende mit Excel und Großhändlerkatalogen gefüllt hat, erledigt TechKalk in einem durchgehenden Ablauf.</p>
+    <div class="steps">
+      <div class="step"><h3>Ausschreibung finden</h3><p>Öffentliche Ausschreibungen nach Region und Gewerk suchen, bewerten und mit Go/No-Go-Einschätzung ins Team geben.</p></div>
+      <div class="step"><h3>LV importieren</h3><p>GAEB-Dateien (.d83 / .x83) einlesen. Bezugspositionen, Zulagen und Pauschalen werden automatisch erkannt.</p></div>
+      <div class="step"><h3>Automatisch zuordnen</h3><p>Jede Position wird mit dem passenden Katalogartikel verknüpft – mit Nennweite, Leitfabrikat und Montagezeit.</p></div>
+      <div class="step"><h3>Kalkulieren &amp; abgeben</h3><p>Stundensätze und Zuschläge anpassen, dann Angebot als PDF und GAEB-X84 exportieren oder per Link versenden.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="funktionen" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Funktionen</div>
+    <h2>Was TechKalk kann</h2>
+    <p class="sub">Alles, was ein Fachbetrieb für Ausschreibungen und freie Angebote braucht, an einem Ort.</p>
+    <div class="features">
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Ausschreibungssuche</h3><p>Suchprofile nach Region und Gewerk, Bewertung mit Go/No-Go-Punkten, Zuweisung an Bearbeiter und Fristenübersicht.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/><path d="M12 11v6M9 14l3 3 3-3"/></svg></div><h3>GAEB-Import</h3><p>Leistungsverzeichnisse im Format .d83 und .x83 einlesen. TGA-Besonderheiten wie „wie vor, jedoch DN 25“ werden richtig aufgelöst.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div><h3>Automatisches Produktmatching</h3><p>Positionen werden mit dem eigenen Artikelstamm verknüpft. Die Nennweite muss passen, das Leitfabrikat wird bevorzugt, und Handkorrekturen fließen zurück.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h4"/></svg></div><h3>Mehrstufige Kalkulation</h3><p>Stundensätze je Rolle, Materialaufschlag auch je Warengruppe, Lohnzuschlag sowie BGK, AGK und Wagnis &amp; Gewinn als Firmenvorgabe.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/><path d="M9 13h6M9 17h4"/></svg></div><h3>PDF-Angebot &amp; GAEB X84</h3><p>Versandfertige A4-Angebote als PDF und eine X84-Angebotsdatei in der Struktur des importierten Leistungsverzeichnisses.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>Freie Angebote &amp; Kunden</h3><p>Kundenstamm mit Ansprechpartnern, Angebote ohne Ausschreibung, Vorlagen, Varianten, Nachfass-Termine und Online-Annahme per Link.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="m3 13 9 5 9-5M3 18l9 5 9-5"/></svg></div><h3>Artikelstamm &amp; Leistungen</h3><p>Import per CSV und DATANORM, Montagezeiten je Artikel und wiederkehrende Leistungen wie „Heizkörper tauschen“ mit einem Klick ins Angebot.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg></div><h3>Auswertung &amp; Auslastung</h3><p>Zuschlagsquote, Abstand zum Zuschlagspreis und Montagestunden je Monat gegen die Kapazität des Teams.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-5 3.6 1.9 5.8L12 14.6l-4.9 3.6L9 12.4 4 8.8h6.1Z"/></svg></div><h3>KI-Zuordnung <span class="tag">Premium</span></h3><p>Optional wählt ein Sprachmodell aus den besten Treffern den passenden Artikel, als Vorschlag mit Begründung. Eigener API-Key, mehrere Anbieter.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="rundgang">
+  <div class="wrap">
+    <div class="eyebrow">Rundgang</div>
+    <h2>Ein Blick in die App</h2>
+    <p class="sub">Alle Bildschirmfotos stammen aus dem Demo-Zugang mit erfundenen Beispieldaten. Klicken Sie ein Bild an, um es groß zu sehen.</p>
+
+    <div class="tour">
+      <div class="tour-item">
+        <div class="txt">
+          <h3>Ausschreibungen im Blick</h3>
+          <p>Alle gefundenen Ausschreibungen mit Ort, Frist, Bearbeiter und Status. Eine Bewertung zeigt auf einen Blick, ob sich ein Angebot lohnt.</p>
+          <ul><li>Filter nach Region, Suchprofil und Status</li><li>Merken, wiedervorlegen oder verwerfen</li><li>Direkt in die Kalkulation springen</li></ul>
+        </div>
+        <button class="shot" data-caption="Ausschreibungen"><img src="screenshots/tenders.webp" width="1920" height="1200" loading="lazy" alt="Liste der Ausschreibungen mit Status, Frist und Bewertung"></button>
+      </div>
+
+      <div class="tour-item">
+        <div class="txt">
+          <h3>Kalkulation Position für Position</h3>
+          <p>Das Leistungsverzeichnis nach Bereichen gegliedert, jede Position mit zugeordnetem Artikel, Montagezeit, Einkaufs- und Einheitspreis.</p>
+          <ul><li>Go/No-Go-Einschätzung mit Begründung</li><li>Stundensätze, Materialzuschlag und Zuschläge rechts daneben</li><li>Export als PDF, GAEB X84 oder Übergabe an die Baustelle</li></ul>
+        </div>
+        <button class="shot" data-caption="Kalkulation"><img src="screenshots/calculation.webp" width="1920" height="1200" loading="lazy" alt="Kalkulationsansicht mit Positionen, Preisen und Zuschlägen"></button>
+      </div>
+
+      <div class="tour-item">
+        <div class="txt">
+          <h3>Angebote verwalten und nachfassen</h3>
+          <p>Angebote zu Ausschreibungen und freie Angebote an Kunden in einer Liste, mit Versandstatus, Deckungsbeitrag und Nachfass-Terminen.</p>
+          <ul><li>Vorlagen und Varianten</li><li>Online-Ansicht und Annahme per Link</li></ul>
+        </div>
+        <button class="shot" data-caption="Angebote"><img src="screenshots/offers.webp" width="1920" height="1200" loading="lazy" alt="Angebotsliste mit Status und Nettobetrag"></button>
+      </div>
+
+      <div class="tour-item">
+        <div class="txt">
+          <h3>Eigener Artikelstamm</h3>
+          <p>Artikel mit Hersteller, Kategorie, Listen- und Netto-Einkaufspreis sowie Montageminuten. Import per DATANORM oder CSV, Montagezeiten lassen sich nachladen.</p>
+        </div>
+        <button class="shot" data-caption="Artikelstamm"><img src="screenshots/products.webp" width="1920" height="1200" loading="lazy" alt="Artikelstamm mit Herstellern, Preisen und Montagezeiten"></button>
+      </div>
+    </div>
+
+    <div class="thumbs">
+      <figure><button class="shot" data-caption="Leistungskatalog"><img src="screenshots/assemblies.webp" width="1920" height="1200" loading="lazy" alt="Leistungskatalog mit wiederkehrenden Leistungen"></button><figcaption>Leistungskatalog: wiederkehrende Leistungen mit Material und Montagezeit</figcaption></figure>
+      <figure><button class="shot" data-caption="Kunden"><img src="screenshots/customers.webp" width="1920" height="1200" loading="lazy" alt="Kundenstamm mit Beispielkunden"></button><figcaption>Kunden: Stammdaten und Ansprechpartner für freie Angebote</figcaption></figure>
+      <figure><button class="shot" data-caption="Auswertung"><img src="screenshots/results.webp" width="1920" height="1200" loading="lazy" alt="Auswertung mit Zuschlagsquote"></button><figcaption>Auswertung: Zuschlagsquote und Abstand zum Zuschlagspreis</figcaption></figure>
+      <figure><button class="shot" data-caption="Einstellungen"><img src="screenshots/settings.webp" width="1920" height="1200" loading="lazy" alt="Einstellungen mit Firmendaten und Kalkulationsvorgaben"></button><figcaption>Einstellungen: Firmendaten und Kalkulationsvorgaben</figcaption></figure>
+      <figure><button class="shot" data-caption="Dashboard"><img src="screenshots/dashboard.webp" width="1920" height="1200" loading="lazy" alt="Dashboard"></button><figcaption>Dashboard: Kennzahlen und anstehende Fristen</figcaption></figure>
+      <figure><button class="shot" data-caption="Anmeldung"><img src="screenshots/login.webp" width="1920" height="1200" loading="lazy" alt="Anmeldeseite mit Demo-Zugang"></button><figcaption>Anmeldung mit Demo-Zugang ohne Konto</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="technik" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Technik</div>
+    <h2>Solide gebaut</h2>
+    <p class="sub">Getrennte Dienste für Oberfläche und Server, Mandantentrennung je Firma und Sicherheitsmaßnahmen von Anfang an.</p>
+    <div class="tech">
+      <div><b>Frontend</b><span>React 19, TypeScript, Vite, Tailwind CSS</span></div>
+      <div><b>Backend</b><span>Python, FastAPI, SQLAlchemy (async), Pydantic</span></div>
+      <div><b>Datenbank</b><span>PostgreSQL mit Alembic-Migrationen</span></div>
+      <div><b>Betrieb</b><span>Docker, Nginx, Railway-fähig</span></div>
+      <div><b>Mandanten</b><span>Strikte Datentrennung je Firma</span></div>
+      <div><b>Sicherheit</b><span>JWT, bcrypt, Schutz vor SQL-Injection und XXE</span></div>
+      <div><b>Export</b><span>PDF mit WeasyPrint, GAEB DA XML (X84)</span></div>
+      <div><b>Datenschutz</b><span>Lokaler Abgleich ohne Datenweitergabe, KI nur auf Wunsch</span></div>
+    </div>
+    <p class="note">Hinweis: Alle gezeigten Firmen, Kunden, Projekte und Preise sind erfundene Beispieldaten aus dem Demo-Zugang. Es sind keine echten Kunden-, Großhändler- oder Zugangsdaten zu sehen.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 TechKalk</span>
+    <span>Angebotskalkulation für Gebäudetechnik</span>
+  </div>
+</footer>
+
+<dialog id="lb"><img alt=""><p></p></dialog>
+<script>
+  const lb = document.getElementById('lb');
+  document.querySelectorAll('.shot').forEach(b => b.addEventListener('click', () => {
+    const img = b.querySelector('img');
+    lb.querySelector('img').src = img.src;
+    lb.querySelector('img').alt = img.alt;
+    lb.querySelector('p').textContent = b.dataset.caption || '';
+    lb.showModal();
+  }));
+  lb.addEventListener('click', () => lb.close());
+</script>
+</body>
+</html>
