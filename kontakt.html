@@ -185,6 +185,13 @@
     const opt = [...f.elements[k].options].find(o => o.text.toLowerCase() === v.toLowerCase());
     if (opt) opt.selected = true;
   }
+  // Paket von der Preisübersicht (index.html#preise) mitnehmen
+  const pakete = { start: ['Start', 'bis 5'], profi: ['Profi', '5–20'], business: ['Business', '20–50'] };
+  const paket = pakete[(p.get('paket') || '').toLowerCase()];
+  if (paket) {
+    if (!p.get('lvs')) { const o = [...f.elements.lvs.options].find(o => o.text === paket[1]); if (o) o.selected = true; }
+    if (!p.get('nachricht')) f.elements.nachricht.value += ' Uns interessiert das Paket ' + paket[0] + '.';
+  }
   if (p.get('format')) { const r = [...f.elements.format].find(r => r.value.toLowerCase().startsWith(p.get('format').toLowerCase())); if (r) r.checked = true; }
 
   const val = name => { const e = f.elements[name]; return (e && e.value || '').trim(); };
