@@ -3,224 +3,200 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TechKalk – Angebotskalkulation für Gebäudetechnik</title>
-<meta name="description" content="TechKalk: Ausschreibungen finden, GAEB-Leistungsverzeichnisse importieren, Positionen automatisch mit Artikeln verknüpfen und Angebote für SHK- und Elektrobetriebe in Minuten kalkulieren.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='white' text-anchor='middle'%3ETK%3C/text%3E%3C/svg%3E">
-<style>
-  :root {
-    --navy: #0b1426;
-    --navy-2: #13203a;
-    --blue: #2563eb;
-    --blue-soft: #e8efff;
-    --fg: #0f172a;
-    --muted: #55627a;
-    --line: #e3e8f0;
-    --canvas: #f4f6fa;
-    --surface: #ffffff;
-    --radius: 14px;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--canvas); color: var(--fg);
-    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--blue); text-decoration: none; }
-  img { max-width: 100%; height: auto; display: block; }
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
-
-  /* Nav */
-  .nav { position: sticky; top: 0; z-index: 20; background: rgba(11,20,38,.92); backdrop-filter: blur(8px); }
-  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-  .brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: 18px; }
-  .logo { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg,#3b82f6,#1d4ed8); display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #fff; }
-  .nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
-  .nav ul a { color: #c4cde0; font-size: 15px; }
-  .nav ul a:hover { color: #fff; }
-
-  /* Hero */
-  .hero { background: radial-gradient(1200px 500px at 80% -10%, #1e3a8a 0%, transparent 60%), var(--navy); color: #fff; padding: 80px 0 0; overflow: hidden; }
-  .hero h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.1; margin: 0 0 18px; letter-spacing: -.02em; max-width: 760px; }
-  .hero p.lead { font-size: 19px; color: #c4cde0; max-width: 640px; margin: 0 0 30px; }
-  .pill { display: inline-block; font-size: 13px; padding: 5px 12px; border-radius: 99px; background: rgba(59,130,246,.18); color: #93b4ff; margin-bottom: 18px; }
-  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; }
-  .btn.primary { background: var(--blue); color: #fff; }
-  .btn.primary:hover { background: #1d4ed8; }
-  .btn.ghost { border: 1px solid rgba(255,255,255,.25); color: #fff; }
-  .btn.ghost:hover { background: rgba(255,255,255,.08); }
-  .hero-shot { margin-top: 56px; border-radius: 14px 14px 0 0; overflow: hidden; box-shadow: 0 -10px 60px rgba(37,99,235,.35); border: 1px solid rgba(255,255,255,.1); border-bottom: 0; }
-
-  section { padding: 84px 0; }
-  .eyebrow { color: var(--blue); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
-  h2 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.2; margin: 0 0 14px; letter-spacing: -.015em; }
-  .sub { color: var(--muted); font-size: 18px; max-width: 700px; margin: 0 0 44px; }
-
-  /* Steps */
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
-  .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
-  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); font-weight: 700; margin-bottom: 14px; }
-  .step h3 { margin: 0 0 6px; font-size: 17px; }
-  .step p { margin: 0; color: var(--muted); font-size: 15px; }
-
-  /* Features */
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .feat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
-  .feat .ic { width: 40px; height: 40px; border-radius: 10px; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; margin-bottom: 14px; }
-  .feat .ic svg { width: 21px; height: 21px; }
-  .feat h3 { margin: 0 0 6px; font-size: 17px; }
-  .feat p { margin: 0; color: var(--muted); font-size: 15px; }
-  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #fff4e0; color: #a15c00; margin-left: 6px; vertical-align: 2px; }
-
-  .ws { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .ws-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
-  .ws-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-  .ws-head .ic { width: 40px; height: 40px; border-radius: 10px; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; }
-  .ws-head .ic svg { width: 21px; height: 21px; }
-  .badge { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: var(--canvas); color: var(--muted); border: 1px solid var(--line); }
-  .ws-card h3 { margin: 0 0 6px; font-size: 17px; }
-  .ws-card p { margin: 0; color: var(--muted); font-size: 15px; }
-  .ws-points { margin: 32px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-  .ws-points li { position: relative; padding-left: 28px; color: var(--fg); font-size: 15px; }
-  .ws-points li::before { content: ""; position: absolute; left: 0; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--blue-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/10px no-repeat; }
-
-  /* Gallery */
-  .alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .tour { display: grid; gap: 64px; }
-  .tour-item { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; align-items: center; }
-  .tour-item:nth-child(even) { grid-template-columns: 1.6fr 1fr; }
-  .tour-item:nth-child(even) .txt { order: 2; }
-  .tour-item h3 { font-size: 22px; margin: 0 0 10px; }
-  .tour-item p { color: var(--muted); margin: 0 0 12px; }
-  .tour-item ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
-  .tour-item li { margin: 4px 0; }
-  .shot { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 20px 50px -20px rgba(15,23,42,.35); cursor: zoom-in; background: var(--canvas); padding: 0; }
-  .shot img { width: 100%; height: auto; }
-
-  .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 64px; }
-  .thumbs figure { margin: 0; }
-  .thumbs figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
-
-  /* Tech */
-  .tech { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-  .tech div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
-  .tech b { display: block; font-size: 13px; color: var(--blue); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
-  .tech span { color: var(--muted); font-size: 15px; }
-
-  .note { margin-top: 40px; padding: 16px 20px; border-radius: 12px; background: var(--blue-soft); color: #1e3a8a; font-size: 15px; }
-
-  footer { background: var(--navy); color: #8f9bb3; padding: 36px 0; font-size: 14px; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  footer a { color: #c4cde0; }
-
-  /* Lightbox */
-  dialog { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; }
-  dialog::backdrop { background: rgba(5,10,20,.85); }
-  dialog img { max-width: 96vw; max-height: 90vh; border-radius: 10px; }
-  dialog p { color: #e2e8f0; text-align: center; margin: 10px 0 0; font-size: 15px; }
-
-  @media (max-width: 900px) {
-    .steps, .tech { grid-template-columns: repeat(2, 1fr); }
-    .ws { grid-template-columns: 1fr; }
-    .features, .thumbs { grid-template-columns: 1fr 1fr; }
-    .tour-item, .tour-item:nth-child(even) { grid-template-columns: 1fr; gap: 20px; }
-    .tour-item:nth-child(even) .txt { order: 0; }
-    .nav ul { display: none; }
-  }
-  @media (max-width: 560px) {
-    .steps, .tech, .features, .thumbs { grid-template-columns: 1fr; }
-    section { padding: 60px 0; }
-    .wrap { padding: 0 16px; }
-  }
-</style>
+<title>TechKalk – Vom Leistungsverzeichnis zum kalkulierten Angebot</title>
+<meta name="description" content="TechKalk kalkuliert GAEB-Leistungsverzeichnisse für SHK- und Elektrobetriebe: Positionen automatisch zuordnen, mit eigenen Großhandelspreisen und Montagezeiten bepreisen, als GAEB X84 und PDF zurückgeben.">
+<meta name="theme-color" content="#0a1628">
+<meta property="og:title" content="TechKalk – Vom Leistungsverzeichnis zum kalkulierten Angebot">
+<meta property="og:description" content="TechKalk kalkuliert GAEB-Leistungsverzeichnisse für SHK- und Elektrobetriebe: Positionen automatisch zuordnen, mit eigenen Großhandelspreisen und Montagezeiten bepreisen, als GAEB X84 und PDF zurückgeben.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f5fd6'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='white' text-anchor='middle'%3ETK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body>
-
-<nav class="nav">
+<body id="top">
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<nav class="nav" aria-label="Hauptnavigation">
   <div class="wrap">
     <a class="brand" href="#top"><span class="logo">TK</span>TechKalk</a>
-    <ul>
-      <li><a href="#ablauf">Ablauf</a></li>
-      <li><a href="#funktionen">Funktionen</a></li>
-      <li><a href="#grosshandel">Großhandel</a></li>
-      <li><a href="#rundgang">Rundgang</a></li>
-      <li><a href="#technik">Technik</a></li>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <ul id="menu">
+      <li><a href="#problem">Problem</a></li><li><a href="#loesung">Lösung</a></li><li><a href="#vorteile">Vorteile</a></li><li><a href="#demo">Demo</a></li><li><a href="#funktionen">Funktionen</a></li><li><a href="mission.html">Mission</a></li><li><a class="btn primary" href="kontakt.html">Demo anfragen</a></li>
     </ul>
   </div>
 </nav>
+<main id="inhalt">
 
-<header class="hero" id="top">
+<header class="hero">
   <div class="wrap">
-    <span class="pill">Für SHK- und Elektro-Fachbetriebe</span>
-    <h1>Angebote für Gebäudetechnik – schneller kalkuliert.</h1>
-    <p class="lead">TechKalk findet passende Ausschreibungen, liest GAEB-Leistungsverzeichnisse ein, verknüpft jede Position mit Ihrem Artikelstamm und rechnet Material, Montagezeit und Zuschläge zu einem versandfertigen Angebot.</p>
+    <span class="kicker"><b>Neu</b> Für SHK- und Elektro-Fachbetriebe</span>
+    <h1>Vom Leistungsverzeichnis zum kalkulierten Angebot. <em>Mit Ihren Preisen.</em></h1>
+    <p class="lead">TechKalk ordnet jede LV-Position automatisch einem Artikel aus Ihrem Artikelstamm zu, setzt Ihre Einkaufskonditionen beim Großhandel und Ihre Montagezeiten ein und gibt ein vollständig bepreistes Angebot zurück. Ihr Team prüft, statt zu suchen.</p>
     <div class="cta">
-      <a class="btn primary" href="#rundgang">Rundgang ansehen</a>
-      <a class="btn ghost" href="#funktionen">Alle Funktionen</a>
+      <a class="btn primary" href="#demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg> Demo-Video ansehen</a>
+      <a class="btn ghost" href="kontakt.html">Persönliche Vorführung anfragen</a>
     </div>
-    <div class="hero-shot">
-      <img src="screenshots/dashboard.webp" width="1920" height="1200" alt="Dashboard von TechKalk mit Kennzahlen, neuesten Ausschreibungen und anstehenden Fristen">
+    <ul class="formats" aria-label="Unterstützte Formate">
+      <li>GAEB D83 / X83 rein, X84 raus</li>
+      <li>DATANORM und CSV</li>
+      <li>IDS Connect</li>
+      <li>Ergänzt Ihre Branchensoftware</li>
+    </ul>
+    <div class="browser">
+      <div class="browser-bar"><i></i><i></i><i></i><span>TechKalk · Kalkulation</span></div>
+      <img src="screenshots/calculation.webp" width="1920" height="1200" alt="Kalkulationsansicht von TechKalk: LV-Positionen mit zugeordneten Artikeln, Montagezeit, Einkaufs- und Einheitspreis">
     </div>
   </div>
 </header>
 
-<section id="ablauf">
+<section id="problem">
   <div class="wrap">
-    <div class="eyebrow">So funktioniert's</div>
-    <h2>Von der Ausschreibung zum Angebot in vier Schritten</h2>
-    <p class="sub">Die Arbeit, die bisher Abende mit Excel und Großhändlerkatalogen gefüllt hat, erledigt TechKalk in einem durchgehenden Ablauf.</p>
-    <div class="steps">
-      <div class="step"><h3>Ausschreibung finden</h3><p>Öffentliche Ausschreibungen nach Region und Gewerk suchen, bewerten und mit Go/No-Go-Einschätzung ins Team geben.</p></div>
-      <div class="step"><h3>LV importieren</h3><p>GAEB-Dateien (.d83 / .x83) einlesen. Bezugspositionen, Zulagen und Pauschalen werden automatisch erkannt.</p></div>
-      <div class="step"><h3>Automatisch zuordnen</h3><p>Jede Position wird mit dem passenden Katalogartikel verknüpft – mit Nennweite, Leitfabrikat und Montagezeit.</p></div>
-      <div class="step"><h3>Kalkulieren &amp; abgeben</h3><p>Stundensätze und Zuschläge anpassen, dann Angebot als PDF und GAEB-X84 exportieren oder per Link versenden.</p></div>
+    <span class="eyebrow">Das Problem</span>
+    <h2>Angebote schreiben kostet mehr, als es sollte.</h2>
+    <p class="sub">In vielen TGA-Betrieben verbringen erfahrene Fachleute ihre Tage damit, Positionen abzutippen, Artikel zu suchen und Preise zusammenzutragen. Der größte Teil davon ist Handarbeit, die sich jedes Mal wiederholt.</p>
+    <div class="problem-layout">
+      <div class="stat">
+        <div>
+          <div class="label">Beispiel aus der Praxis</div>
+          <div class="num">≈ 50.000 €</div>
+          <div class="unit">Personalkosten pro Monat</div>
+          <p>So viel gibt ein TGA-Betrieb mit sechs bis sieben Vollzeitkräften allein für die Angebotserstellung aus. Bezahlt wird jedes Angebot, beauftragt wird nur ein Teil davon.</p>
+        </div>
+        <small>Angabe eines Fachbetriebs aus unseren Gesprächen mit der Branche.</small>
+      </div>
+      <div class="problems">
+        <div class="card"><div class="ic red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/></svg></div><h3>Zuordnung bleibt Handarbeit</h3><p>Branchensoftware liest GAEB-Dateien ein. Welcher Artikel zu „Kugelhahn DN 25, Pressanschluss“ passt, entscheidet trotzdem ein Mensch, Position für Position.</p></div>
+        <div class="card"><div class="ic red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></svg></div><h3>Preise zusammensuchen</h3><p>Einkaufskonditionen stecken in Preisdateien, Shops und Katalogen verschiedener Großhändler. Aktuelle Netto-Preise für ein ganzes LV zu holen, dauert.</p></div>
+        <div class="card"><div class="ic red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Montagezeiten aus dem Kopf</h3><p>Die Lohnkalkulation hängt an Erfahrungswerten einzelner Kalkulatoren. Fallen sie aus, fehlt das Wissen, und Angebote werden uneinheitlich.</p></div>
+        <div class="card"><div class="ic red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg></div><h3>KI-Tools schätzen nur</h3><p>Neue KI-Werkzeuge können LVs lesen, kennen aber weder Ihre Einkaufspreise noch Ihre Montagezeiten. Heraus kommen Schätzwerte statt einer belastbaren Kalkulation.</p></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="funktionen" class="alt">
+<section id="loesung" class="bg-dark">
   <div class="wrap">
-    <div class="eyebrow">Funktionen</div>
-    <h2>Was TechKalk kann</h2>
-    <p class="sub">Alles, was ein Fachbetrieb für Ausschreibungen und freie Angebote braucht, an einem Ort.</p>
+    <span class="eyebrow">Die Lösung</span>
+    <h2>LV rein. Fertig bepreistes LV raus.</h2>
+    <p class="sub">TechKalk übernimmt genau den Schritt, der heute die meiste Zeit kostet: aus einem Leistungsverzeichnis ein kalkuliertes Angebot zu machen, auf Basis Ihrer eigenen Daten.</p>
+    <div class="flow">
+      <div class="flow-box">
+        <span class="tag">Eingang</span>
+        <h3>Leistungsverzeichnis</h3>
+        <ul><li>GAEB D83 oder X83 aus der Ausschreibung</li><li>Oder freies Angebot ohne LV</li><li>Bezugspositionen und Zulagen werden erkannt</li></ul>
+      </div>
+      <div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="flow-box main">
+        <span class="tag">TechKalk</span>
+        <h3>Automatisch kalkuliert</h3>
+        <ul><li>Jede Position einem Artikel aus Ihrem Artikelstamm zugeordnet</li><li>Netto-Einkaufspreise mit Ihren Großhandelskonditionen</li><li>Montagezeit je Artikel, Ihre Stundensätze und Zuschläge</li><li>Unsichere Treffer markiert, Korrekturen werden gelernt</li></ul>
+      </div>
+      <div class="flow-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="flow-box">
+        <span class="tag">Ausgang</span>
+        <h3>Angebot</h3>
+        <ul><li>GAEB X84 für die Abgabe oder Ihre Branchensoftware</li><li>Versandfertiges PDF-Angebot</li><li>Materialliste als Warenkorb an den Großhandel</li></ul>
+      </div>
+    </div>
+    <div class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2M15 8V2"/><path d="M18 8v5a6 6 0 0 1-12 0V8Z"/></svg><div><b>Ergänzung, kein Systemwechsel.</b> TechKalk ersetzt Ihre Handwerkersoftware nicht. Das kalkulierte LV geht als GAEB X84 zurück in Ihre gewohnten Abläufe für Auftrag, Rechnung und Baustelle.</div></div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Demo</span>
+      <h2>TechKalk in wenigen Minuten erklärt</h2>
+      <p class="sub">Vom Einrichten von Gewerk und Region über die gefundene Ausschreibung bis zum fertigen Angebot. Gezeigt mit erfundenen Beispieldaten.</p>
+    </div>
+    <div class="video-frame" id="video-frame">
+      <video id="demo-video" controls preload="none" playsinline poster="video/poster.webp" width="1920" height="1200" hidden>
+        <source src="video/demo.webm" type="video/webm">
+        <source src="video/demo.mp4" type="video/mp4">
+        <track kind="captions" srclang="de" label="Deutsch" src="video/untertitel.vtt" default>
+      </video>
+      <img id="video-fallback" src="screenshots/dashboard.webp" width="1920" height="1200" loading="lazy" alt="Dashboard von TechKalk mit Kennzahlen, neuen Ausschreibungen und Fristen">
+      <div class="soon" id="video-soon"><b>Bald verfügbar</b> Das Demo-Video wird gerade fertiggestellt.</div>
+    </div>
+    <div class="demo-points">
+      <div><b>1. Einrichten</b>Gewerk, Region und Kalkulationsvorgaben einmal hinterlegen.</div>
+      <div><b>2. Ausschreibung finden</b>Passende Ausschreibungen bewerten und das LV übernehmen.</div>
+      <div><b>3. Angebot abgeben</b>Zuordnung prüfen, Zuschläge setzen, als PDF und X84 exportieren.</div>
+    </div>
+  </div>
+</section>
+
+<section id="vorteile" class="bg-canvas">
+  <div class="wrap">
+    <span class="eyebrow">Ihre Vorteile</span>
+    <h2>Mehr Angebote mit dem Team, das Sie haben.</h2>
+    <p class="sub">TechKalk nimmt Ihren Kalkulatoren die Fleißarbeit ab und lässt ihnen die Entscheidungen, auf die es ankommt.</p>
+    <div class="benefits">
+      <div class="benefit"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3>Stunden statt Tage pro LV</h3><p>Zuordnung, Preise und Montagezeiten stehen nach dem Import bereit. Ihr Team prüft die markierten Positionen, statt jede einzelne zu bearbeiten.</p></div></div>
+      <div class="benefit"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></svg></div><div><h3>Ihre echten Einkaufspreise</h3><p>Kalkuliert wird mit Ihren Konditionen beim Großhandel, nicht mit Listenpreisen oder Schätzwerten. So bleibt die Marge dort, wo Sie sie geplant haben.</p></div></div>
+      <div class="benefit"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div><div><h3>Nachvollziehbar statt Blackbox</h3><p>Jede Zuordnung ist sichtbar und begründet. Unsichere Treffer werden markiert, Korrekturen fließen in die nächste Kalkulation ein.</p></div></div>
+      <div class="benefit"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><div><h3>Wissen im Betrieb halten</h3><p>Montagezeiten, Leistungen und Zuschläge liegen zentral im System statt im Kopf einzelner Mitarbeiter. Neue Kollegen kalkulieren vom ersten Tag an einheitlich.</p></div></div>
+      <div class="benefit"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></div><div><h3>Mehr Ausschreibungen bedienen</h3><p>Wenn ein Angebot weniger Aufwand kostet, lohnt sich auch das nächste. Mit der Go/No-Go-Bewertung konzentriert sich das Team auf die aussichtsreichen Projekte.</p></div></div>
+      <div class="benefit"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2M15 8V2"/><path d="M18 8v5a6 6 0 0 1-12 0V8Z"/></svg></div><div><h3>Passt zu Ihrer Software</h3><p>GAEB rein, GAEB X84 raus. Artikel per DATANORM, CSV oder direkt vom Großhändler. Ihre bestehenden Programme bleiben, wie sie sind.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="ablauf">
+  <div class="wrap">
+    <span class="eyebrow">So funktioniert es</span>
+    <h2>Von der Ausschreibung zum Angebot in vier Schritten</h2>
+    <p class="sub">Ein durchgehender Ablauf statt Excel-Listen, Katalogen und Kopierarbeit.</p>
+    <div class="steps">
+      <div class="step"><h3>Ausschreibung finden</h3><p>Öffentliche Ausschreibungen nach Region und Gewerk suchen, bewerten und mit Go/No-Go-Einschätzung ins Team geben.</p></div>
+      <div class="step"><h3>LV importieren</h3><p>GAEB-Dateien (.d83 / .x83) einlesen. Bezugspositionen, Zulagen und Pauschalen werden automatisch erkannt.</p></div>
+      <div class="step"><h3>Automatisch zuordnen</h3><p>Jede Position wird mit dem passenden Artikel verknüpft, mit Nennweite, Leitfabrikat und Montagezeit.</p></div>
+      <div class="step"><h3>Kalkulieren und abgeben</h3><p>Stundensätze und Zuschläge anpassen, dann das Angebot als PDF und GAEB X84 exportieren oder per Link versenden.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="funktionen" class="bg-canvas">
+  <div class="wrap">
+    <span class="eyebrow">Funktionen</span>
+    <h2>Alles für Ausschreibungen und freie Angebote</h2>
+    <p class="sub">Von der Suche nach der passenden Ausschreibung bis zur Auswertung, ob sich ein Angebot gelohnt hat.</p>
     <div class="features">
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Ausschreibungssuche</h3><p>Suchprofile nach Region und Gewerk, Bewertung mit Go/No-Go-Punkten, Zuweisung an Bearbeiter und Fristenübersicht.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/><path d="M12 11v6M9 14l3 3 3-3"/></svg></div><h3>GAEB-Import</h3><p>Leistungsverzeichnisse im Format .d83 und .x83 einlesen. TGA-Besonderheiten wie „wie vor, jedoch DN 25“ werden richtig aufgelöst.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div><h3>Automatisches Produktmatching</h3><p>Positionen werden mit dem eigenen Artikelstamm verknüpft. Die Nennweite muss passen, das Leitfabrikat wird bevorzugt, und Handkorrekturen fließen zurück.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h4"/></svg></div><h3>Mehrstufige Kalkulation</h3><p>Stundensätze je Rolle, Materialaufschlag auch je Warengruppe, Lohnzuschlag sowie BGK, AGK und Wagnis &amp; Gewinn als Firmenvorgabe.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/><path d="M9 13h6M9 17h4"/></svg></div><h3>PDF-Angebot &amp; GAEB X84</h3><p>Versandfertige A4-Angebote als PDF und eine X84-Angebotsdatei in der Struktur des importierten Leistungsverzeichnisses.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>Freie Angebote &amp; Kunden</h3><p>Kundenstamm mit Ansprechpartnern, Angebote ohne Ausschreibung, Vorlagen, Varianten, Nachfass-Termine und Online-Annahme per Link.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="m3 13 9 5 9-5M3 18l9 5 9-5"/></svg></div><h3>Artikelstamm &amp; Leistungen</h3><p>Import per CSV, DATANORM oder direkt vom Großhändler, Montagezeiten je Artikel und wiederkehrende Leistungen wie „Heizkörper tauschen“ mit einem Klick ins Angebot.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg></div><h3>Auswertung &amp; Auslastung</h3><p>Zuschlagsquote, Abstand zum Zuschlagspreis und Montagestunden je Monat gegen die Kapazität des Teams.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-5 3.6 1.9 5.8L12 14.6l-4.9 3.6L9 12.4 4 8.8h6.1Z"/></svg></div><h3>KI-Zuordnung <span class="tag">Premium</span></h3><p>Optional wählt ein Sprachmodell aus den besten Treffern den passenden Artikel, als Vorschlag mit Begründung. Eigener API-Key, mehrere Anbieter.</p></div>
+      <div class="feat"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Ausschreibungssuche</h3><p>Suchprofile nach Region und Gewerk, Bewertung mit Go/No-Go-Punkten, Zuweisung an Bearbeiter und Fristenübersicht.</p></div>
+      <div class="feat"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/><path d="M12 11v6M9 14l3 3 3-3"/></svg></div><h3>GAEB-Import</h3><p>Leistungsverzeichnisse im Format .d83 und .x83 einlesen. TGA-Besonderheiten wie „wie vor, jedoch DN 25“ werden richtig aufgelöst.</p></div>
+      <div class="feat"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div><h3>Automatisches Produktmatching</h3><p>Positionen werden mit dem eigenen Artikelstamm verknüpft. Die Nennweite muss passen, das Leitfabrikat wird bevorzugt, und Handkorrekturen fließen zurück.</p></div>
+      <div class="feat"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h4"/></svg></div><h3>Mehrstufige Kalkulation</h3><p>Stundensätze je Rolle, Materialaufschlag auch je Warengruppe, Lohnzuschlag sowie BGK, AGK und Wagnis und Gewinn als Firmenvorgabe.</p></div>
+      <div class="feat"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/><path d="M9 13h6M9 17h6"/></svg></div><h3>PDF-Angebot und GAEB X84</h3><p>Versandfertige A4-Angebote als PDF und eine X84-Angebotsdatei in der Struktur des importierten Leistungsverzeichnisses.</p></div>
+      <div class="feat"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>Freie Angebote und Kunden</h3><p>Kundenstamm mit Ansprechpartnern, Angebote ohne Ausschreibung, Vorlagen, Varianten, Nachfass-Termine und Online-Annahme per Link.</p></div>
+      <div class="feat"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="m3 13 9 5 9-5M3 18l9 5 9-5"/></svg></div><h3>Artikelstamm und Leistungen</h3><p>Import per CSV, DATANORM oder direkt vom Großhändler, Montagezeiten je Artikel und wiederkehrende Leistungen wie „Heizkörper tauschen“ mit einem Klick ins Angebot.</p></div>
+      <div class="feat"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg></div><h3>Auswertung und Auslastung</h3><p>Zuschlagsquote, Abstand zum Zuschlagspreis und Montagestunden je Monat gegen die Kapazität des Teams.</p></div>
+      <div class="feat"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-5 3.6 1.9 5.8L12 14.6l-4.9 3.6L9 12.4 4 8.8h6.1Z"/></svg></div><h3>KI-Zuordnung <span class="pill">Optional</span></h3><p>Auf Wunsch wählt ein Sprachmodell aus den besten Treffern den passenden Artikel, als Vorschlag mit Begründung. Eigener API-Key, mehrere Anbieter.</p></div>
     </div>
   </div>
 </section>
 
 <section id="grosshandel">
   <div class="wrap">
-    <div class="eyebrow">Großhandel</div>
+    <span class="eyebrow">Großhandel</span>
     <h2>Direkt mit Ihrem Großhändler verbunden</h2>
     <p class="sub">Artikel, Ihre Einkaufskonditionen und Bestellungen kommen dorthin, wo kalkuliert wird. Welcher Weg möglich ist, hängt vom Großhändler ab. TechKalk unterstützt mehrere Wege nebeneinander.</p>
-    <div class="ws">
-      <div class="ws-card">
-        <div class="ws-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg></div><span class="badge">je nach Großhändler</span></div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="ws-head"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg></div><span class="badge">je nach Großhändler</span></div>
         <h3>Direkte API-Anbindung</h3>
         <p>Bietet der Großhändler eine Schnittstelle an, gleicht TechKalk den Artikelstamm direkt ab und schlägt einzelne Artikel bei Bedarf nach. Preise kommen mit Ihren eigenen Konditionen, ohne Dateien hin und her zu schieben.</p>
       </div>
-      <div class="ws-card">
-        <div class="ws-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></svg></div><span class="badge">IDS Connect</span></div>
+      <div class="card">
+        <div class="ws-head"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></svg></div><span class="badge">IDS Connect</span></div>
         <h3>Shop-Anbindung mit Warenkorb</h3>
-        <p>Aus der Kalkulation heraus den Online-Shop des Großhändlers öffnen, Artikel auswählen und den Warenkorb samt Preisen zurück ins Angebot übernehmen. Nach dem Auftrag wird das Material mit einem Klick als Warenkorb an den Shop gesendet.</p>
+        <p>Aus der Kalkulation heraus den Online-Shop des Großhändlers öffnen, Artikel auswählen und den Warenkorb samt Preisen ins Angebot übernehmen. Nach dem Auftrag geht das Material mit einem Klick als Warenkorb zurück an den Shop.</p>
       </div>
-      <div class="ws-card">
-        <div class="ws-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/><path d="M9 13h6M9 17h6"/></svg></div><span class="badge">für jeden Großhändler</span></div>
+      <div class="card">
+        <div class="ws-head"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/><path d="M9 13h6M9 17h6"/></svg></div><span class="badge">für jeden Großhändler</span></div>
         <h3>DATANORM und CSV</h3>
         <p>Wo es keine Schnittstelle gibt, funktioniert der klassische Weg immer: Preisdateien im DATANORM-Format oder als CSV importieren. Montagezeiten lassen sich zusätzlich nachladen.</p>
       </div>
     </div>
-    <ul class="ws-points">
+    <ul class="checks">
       <li>Zugangsdaten werden je Firma verschlüsselt gespeichert und nie im Klartext angezeigt.</li>
       <li>Jeder Betrieb nutzt seine eigenen Konten und Konditionen. Daten anderer Firmen sind strikt getrennt.</li>
       <li>Abgeglichene Artikel stehen sofort für das automatische Produktmatching im Leistungsverzeichnis bereit.</li>
@@ -228,12 +204,11 @@
   </div>
 </section>
 
-<section id="rundgang">
+<section id="rundgang" class="bg-canvas">
   <div class="wrap">
-    <div class="eyebrow">Rundgang</div>
+    <span class="eyebrow">Rundgang</span>
     <h2>Ein Blick in die App</h2>
     <p class="sub">Alle Bildschirmfotos stammen aus dem Demo-Zugang mit erfundenen Beispieldaten. Klicken Sie ein Bild an, um es groß zu sehen.</p>
-
     <div class="tour">
       <div class="tour-item">
         <div class="txt">
@@ -243,16 +218,14 @@
         </div>
         <button class="shot" data-caption="Ausschreibungen"><img src="screenshots/tenders.webp" width="1920" height="1200" loading="lazy" alt="Liste der Ausschreibungen mit Status, Frist und Bewertung"></button>
       </div>
-
       <div class="tour-item">
         <div class="txt">
           <h3>Kalkulation Position für Position</h3>
           <p>Das Leistungsverzeichnis nach Bereichen gegliedert, jede Position mit zugeordnetem Artikel, Montagezeit, Einkaufs- und Einheitspreis.</p>
-          <ul><li>Go/No-Go-Einschätzung mit Begründung</li><li>Stundensätze, Materialzuschlag und Zuschläge rechts daneben</li><li>Export als PDF, GAEB X84 oder Übergabe an die Baustelle</li></ul>
+          <ul><li>Go/No-Go-Einschätzung mit Begründung</li><li>Stundensätze, Materialzuschlag und Zuschläge daneben</li><li>Export als PDF, GAEB X84 oder Übergabe an die Baustelle</li></ul>
         </div>
         <button class="shot" data-caption="Kalkulation"><img src="screenshots/calculation.webp" width="1920" height="1200" loading="lazy" alt="Kalkulationsansicht mit Positionen, Preisen und Zuschlägen"></button>
       </div>
-
       <div class="tour-item">
         <div class="txt">
           <h3>Angebote verwalten und nachfassen</h3>
@@ -261,7 +234,6 @@
         </div>
         <button class="shot" data-caption="Angebote"><img src="screenshots/offers.webp" width="1920" height="1200" loading="lazy" alt="Angebotsliste mit Status und Nettobetrag"></button>
       </div>
-
       <div class="tour-item">
         <div class="txt">
           <h3>Eigener Artikelstamm</h3>
@@ -270,45 +242,117 @@
         <button class="shot" data-caption="Artikelstamm"><img src="screenshots/products.webp" width="1920" height="1200" loading="lazy" alt="Artikelstamm mit Herstellern, Preisen und Montagezeiten"></button>
       </div>
     </div>
-
     <div class="thumbs">
-      <figure><button class="shot" data-caption="Leistungskatalog"><img src="screenshots/assemblies.webp" width="1920" height="1200" loading="lazy" alt="Leistungskatalog mit wiederkehrenden Leistungen"></button><figcaption>Leistungskatalog: wiederkehrende Leistungen mit Material und Montagezeit</figcaption></figure>
-      <figure><button class="shot" data-caption="Kunden"><img src="screenshots/customers.webp" width="1920" height="1200" loading="lazy" alt="Kundenstamm mit Beispielkunden"></button><figcaption>Kunden: Stammdaten und Ansprechpartner für freie Angebote</figcaption></figure>
-      <figure><button class="shot" data-caption="Auswertung"><img src="screenshots/results.webp" width="1920" height="1200" loading="lazy" alt="Auswertung mit Zuschlagsquote"></button><figcaption>Auswertung: Zuschlagsquote und Abstand zum Zuschlagspreis</figcaption></figure>
-      <figure><button class="shot" data-caption="Einstellungen"><img src="screenshots/settings.webp" width="1920" height="1200" loading="lazy" alt="Einstellungen mit Firmendaten und Kalkulationsvorgaben"></button><figcaption>Einstellungen: Firmendaten und Kalkulationsvorgaben</figcaption></figure>
-      <figure><button class="shot" data-caption="Dashboard"><img src="screenshots/dashboard.webp" width="1920" height="1200" loading="lazy" alt="Dashboard"></button><figcaption>Dashboard: Kennzahlen und anstehende Fristen</figcaption></figure>
-      <figure><button class="shot" data-caption="Anmeldung"><img src="screenshots/login.webp" width="1920" height="1200" loading="lazy" alt="Anmeldeseite mit Demo-Zugang"></button><figcaption>Anmeldung mit Demo-Zugang ohne Konto</figcaption></figure>
+      <figure><button class="shot" data-caption="Leistungskatalog"><img src="screenshots/assemblies.webp" width="1920" height="1200" loading="lazy" alt="Leistungskatalog mit wiederkehrenden Leistungen"></button><figcaption><b>Leistungskatalog:</b> wiederkehrende Leistungen mit Material und Montagezeit</figcaption></figure>
+      <figure><button class="shot" data-caption="Kunden"><img src="screenshots/customers.webp" width="1920" height="1200" loading="lazy" alt="Kundenstamm mit Beispielkunden"></button><figcaption><b>Kunden:</b> Stammdaten und Ansprechpartner für freie Angebote</figcaption></figure>
+      <figure><button class="shot" data-caption="Auswertung"><img src="screenshots/results.webp" width="1920" height="1200" loading="lazy" alt="Auswertung mit Zuschlagsquote"></button><figcaption><b>Auswertung:</b> Zuschlagsquote und Abstand zum Zuschlagspreis</figcaption></figure>
+      <figure><button class="shot" data-caption="Einstellungen"><img src="screenshots/settings.webp" width="1920" height="1200" loading="lazy" alt="Einstellungen mit Firmendaten und Kalkulationsvorgaben"></button><figcaption><b>Einstellungen:</b> Firmendaten und Kalkulationsvorgaben</figcaption></figure>
+      <figure><button class="shot" data-caption="Dashboard"><img src="screenshots/dashboard.webp" width="1920" height="1200" loading="lazy" alt="Dashboard mit Kennzahlen"></button><figcaption><b>Dashboard:</b> Kennzahlen und anstehende Fristen</figcaption></figure>
+      <figure><button class="shot" data-caption="Anmeldung"><img src="screenshots/login.webp" width="1920" height="1200" loading="lazy" alt="Anmeldeseite mit Demo-Zugang"></button><figcaption><b>Anmeldung:</b> Demo-Zugang ohne Konto</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section id="technik" class="alt">
+<section id="vertrauen" class="bg-dark">
   <div class="wrap">
-    <div class="eyebrow">Technik</div>
-    <h2>Solide gebaut</h2>
-    <p class="sub">Getrennte Dienste für Oberfläche und Server, Mandantentrennung je Firma und Sicherheitsmaßnahmen von Anfang an.</p>
-    <div class="tech">
-      <div><b>Frontend</b><span>React 19, TypeScript, Vite, Tailwind CSS</span></div>
-      <div><b>Backend</b><span>Python, FastAPI, SQLAlchemy (async), Pydantic</span></div>
-      <div><b>Datenbank</b><span>PostgreSQL mit Alembic-Migrationen</span></div>
-      <div><b>Betrieb</b><span>Docker, Nginx, Railway-fähig</span></div>
-      <div><b>Mandanten</b><span>Strikte Datentrennung je Firma</span></div>
-      <div><b>Sicherheit</b><span>JWT, bcrypt, Schutz vor SQL-Injection und XXE</span></div>
-      <div><b>Export</b><span>PDF mit WeasyPrint, GAEB DA XML (X84)</span></div>
-      <div><b>Datenschutz</b><span>Lokaler Abgleich ohne Datenweitergabe, KI nur auf Wunsch</span></div>
+    <span class="eyebrow">Sicherheit und Datenschutz</span>
+    <h2>Ihre Preise sind Ihr Kapital. Wir behandeln sie so.</h2>
+    <p class="sub">Einkaufskonditionen und Kalkulationsvorgaben gehören zu den sensibelsten Daten eines Betriebs. TechKalk ist von Anfang an darauf ausgelegt, sie zu schützen.</p>
+    <div class="trust">
+      <div class="card"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Strikte Mandantentrennung</h3><p>Jede Firma sieht ausschließlich ihre eigenen Artikel, Preise, Kunden und Angebote. Die Trennung ist in jeder Abfrage verankert.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Verschlüsselte Zugangsdaten</h3><p>Zugänge zu Großhändler-Shops und Schnittstellen werden verschlüsselt gespeichert und nie im Klartext angezeigt. Passwörter sind mit bcrypt gesichert.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>KI nur, wenn Sie es wollen</h3><p>Die Zuordnung läuft standardmäßig lokal ohne Datenweitergabe. Ein Sprachmodell wird nur eingesetzt, wenn Sie es aktivieren, mit Ihrem eigenen Schlüssel.</p></div>
     </div>
-    <p class="note">Hinweis: Alle gezeigten Firmen, Kunden, Projekte und Preise sind erfundene Beispieldaten aus dem Demo-Zugang. Es sind keine echten Kunden-, Großhändler- oder Zugangsdaten zu sehen.</p>
+    <div class="stack" aria-label="Technische Basis">
+      <span>React und TypeScript</span><span>Python und FastAPI</span><span>PostgreSQL</span><span>Docker</span><span>Schutz vor SQL-Injection und XXE</span><span>GAEB DA XML</span><span>PDF-Export</span>
+    </div>
   </div>
 </section>
 
+<section id="mission">
+  <div class="wrap mission-band">
+    <blockquote>Jeder TGA-Fachbetrieb soll ein Leistungsverzeichnis in Stunden statt Tagen kalkulieren können, mit den eigenen Preisen und unter eigener Kontrolle.</blockquote>
+    <div>
+      <span class="eyebrow">Unsere Mission</span>
+      <p class="sub" style="margin-bottom:26px">Warum wir TechKalk bauen, was wir für das Handwerk erreichen wollen und nach welchen Grundsätzen wir arbeiten.</p>
+      <a class="btn outline" href="mission.html">Mission lesen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="bg-canvas">
+  <div class="wrap narrow">
+    <div class="center">
+      <span class="eyebrow">Häufige Fragen</span>
+      <h2>Gut zu wissen</h2>
+      <p class="sub">Die Fragen, die Fachbetriebe uns am häufigsten stellen.</p>
+    </div>
+    <div class="faq">
+      <details><summary>Muss ich meine bestehende Software ersetzen?</summary><p>Nein. TechKalk übernimmt die Kalkulation des Leistungsverzeichnisses und gibt das Ergebnis als GAEB X84 und PDF zurück. Auftragsabwicklung, Rechnung und Baustelle bleiben in Ihrer gewohnten Handwerkersoftware.</p></details>
+      <details><summary>Mit welchen Großhändlern funktioniert das?</summary><p>Mit jedem, der Preisdaten im DATANORM-Format oder als CSV bereitstellt. Bei Großhändlern mit IDS Connect oder eigener Schnittstelle geht es zusätzlich direkt aus der Kalkulation heraus. Es werden immer Ihre eigenen Konten und Konditionen verwendet.</p></details>
+      <details><summary>Woher kommen die Montagezeiten?</summary><p>Sie hinterlegen Montagezeiten je Artikel oder Warengruppe, importieren sie oder übernehmen Richtwerte und passen sie an Ihren Betrieb an. Jede Kalkulation verwendet danach automatisch Ihre Werte.</p></details>
+      <details><summary>Wie zuverlässig ist die automatische Zuordnung?</summary><p>TechKalk prüft technische Merkmale wie Nennweite und Leitfabrikat und markiert Positionen, bei denen der Treffer unsicher ist. Sie behalten die Kontrolle und prüfen gezielt. Jede Korrektur verbessert die nächsten Vorschläge.</p></details>
+      <details><summary>Brauche ich KI dafür?</summary><p>Nein. Die Zuordnung funktioniert ohne Sprachmodell. Die KI-Zuordnung ist eine Option für schwierige Positionen und wird nur mit Ihrer Zustimmung und Ihrem eigenen API-Schlüssel genutzt.</p></details>
+      <details><summary>Wie kann ich TechKalk ausprobieren?</summary><p>Schauen Sie sich das Demo-Video an oder fragen Sie eine persönliche Vorführung an. Gern kalkulieren wir dabei ein Leistungsverzeichnis aus Ihrem Alltag.</p></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="final">
+      <div>
+        <h2>Sehen Sie TechKalk mit Ihrem eigenen LV.</h2>
+        <p>In einer persönlichen Vorführung kalkulieren wir ein Leistungsverzeichnis aus Ihrem Betrieb. Unverbindlich und in rund 30 Minuten.</p>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="kontakt.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Vorführung anfragen</a>
+        <a class="btn ghost" href="#demo">Demo-Video</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 <footer>
   <div class="wrap">
-    <span>© 2026 TechKalk</span>
-    <span>Angebotskalkulation für Gebäudetechnik</span>
+    <div class="foot">
+      <div>
+        <a class="brand" href="index.html"><span class="logo">TK</span>TechKalk</a>
+        <p>Vom Leistungsverzeichnis zum kalkulierten Angebot, mit Ihren eigenen Einkaufspreisen und Montagezeiten. Für SHK- und Elektro-Fachbetriebe.</p>
+      </div>
+      <div>
+        <h4>Produkt</h4>
+        <ul>
+          <li><a href="index.html#loesung">Lösung</a></li>
+          <li><a href="index.html#vorteile">Vorteile</a></li>
+          <li><a href="index.html#demo">Demo-Video</a></li>
+          <li><a href="index.html#funktionen">Funktionen</a></li>
+          <li><a href="index.html#grosshandel">Großhandel</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Unternehmen</h4>
+        <ul>
+          <li><a href="mission.html">Mission</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 TechKalk. Alle gezeigten Firmen, Kunden und Preise sind erfundene Beispieldaten.</span>
+      <span>Diese Website verwendet keine Cookies und kein Tracking.</span>
+    </div>
   </div>
 </footer>
+<script>
+  const mb = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  mb.addEventListener('click', () => { const o = menu.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+  menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.remove('open'); mb.setAttribute('aria-expanded', false); } });
+</script>
 
-<dialog id="lb"><img alt=""><p></p></dialog>
+<dialog id="lb" aria-label="Bildansicht"><img alt=""><p></p></dialog>
 <script>
   const lb = document.getElementById('lb');
   document.querySelectorAll('.shot').forEach(b => b.addEventListener('click', () => {
@@ -319,6 +363,22 @@
     lb.showModal();
   }));
   lb.addEventListener('click', () => lb.close());
+
+  // Demo-Video einblenden, sobald es im Ordner video/ liegt
+  (async () => {
+    const v = document.getElementById('demo-video');
+    for (const s of v.querySelectorAll('source')) {
+      try {
+        const r = await fetch(s.src, { method: 'HEAD' });
+        if (r.ok) {
+          v.hidden = false;
+          document.getElementById('video-fallback').remove();
+          document.getElementById('video-soon').remove();
+          return;
+        }
+      } catch (e) {}
+    }
+  })();
 </script>
 </body>
 </html>
