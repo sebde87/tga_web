@@ -376,3 +376,10 @@ legend { font-weight: 600; font-size: 14.5px; margin-bottom: 8px; padding: 0; }
 .numbered b { display: block; font-size: 17px; margin-bottom: 2px; }
 .numbered span { color: var(--muted); font-size: 15.5px; }
 @media (max-width: 1020px) { .split { grid-template-columns: 1fr; gap: 36px; } }
+
+/* Gewerke-Leiste */
+.trades { padding: 36px 0; background: var(--canvas); border-bottom: 1px solid var(--line); }
+.trades p { margin: 0 0 16px; color: var(--muted); font-size: 16px; text-align: center; }
+.trades p b { color: var(--fg); }
+.trades ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.trades li { font-size: 14px; font-weight: 550; padding: 6px 13px; border-radius: 99px; background: #fff; border: 1px solid var(--line); color: var(--fg-2); }
