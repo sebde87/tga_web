@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TechKalk – Vom Leistungsverzeichnis zum kalkulierten Angebot</title>
 <meta name="description" content="TechKalk findet passende Ausschreibungen und kalkuliert Leistungsverzeichnisse für Handwerksbetriebe aller Gewerke: Positionen automatisch zuordnen, mit eigenen Großhandelspreisen und Montagezeiten bepreisen, als GAEB X84 und PDF zurückgeben.">
-<meta name="theme-color" content="#0a1628">
+<meta name="theme-color" content="#0b1628">
 <meta property="og:title" content="TechKalk – Vom Leistungsverzeichnis zum kalkulierten Angebot">
 <meta property="og:description" content="TechKalk findet passende Ausschreibungen und kalkuliert Leistungsverzeichnisse für Handwerksbetriebe aller Gewerke: Positionen automatisch zuordnen, mit eigenen Großhandelspreisen und Montagezeiten bepreisen, als GAEB X84 und PDF zurückgeben.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f5fd6'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='white' text-anchor='middle'%3ETK%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
@@ -28,15 +29,14 @@
 
 <header class="hero">
   <div class="wrap">
-    <span class="kicker"><b>Neu</b> Für Handwerksbetriebe aller Gewerke</span>
-    <h1>Passende Ausschreibungen finden und kalkulieren. <em>Mit Ihren Preisen.</em></h1>
-    <p class="lead">TechKalk sucht anhand Ihres Gewerks und Ihrer Region selbstständig nach passenden öffentlichen Ausschreibungen. Danach ordnet es jede LV-Position automatisch einem Artikel aus Ihrem Artikelstamm zu, setzt Ihre Einkaufskonditionen beim Großhandel und Ihre Montagezeiten ein und gibt ein vollständig bepreistes Angebot zurück. Ihr Team prüft, statt zu suchen.</p>
+    <span class="kicker">Für Handwerksbetriebe aller Gewerke</span>
+    <h1>Passende Ausschreibungen finden und kalkulieren. <em>Mit Ihren Preisen</em></h1>
+    <p class="lead">TechKalk sucht öffentliche Ausschreibungen für Ihr Gewerk und Ihre Region. Jede LV-Position wird einem Artikel aus Ihrem Artikelstamm zugeordnet und mit Ihren Großhandelskonditionen und Montagezeiten bepreist. Ihr Team prüft, statt zu suchen.</p>
     <div class="cta">
       <a class="btn primary" href="#demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg> Demo-Video ansehen</a>
       <a class="btn ghost" href="kontakt.html#termin">Demo-Termin buchen</a>
     </div>
     <ul class="formats" aria-label="Unterstützte Formate">
-      <li>Findet Ausschreibungen selbstständig</li>
       <li>GAEB D83 / X83 rein, X84 raus</li>
       <li>DATANORM und CSV</li>
       <li>IDS Connect</li>
@@ -60,7 +60,7 @@
 <section id="problem">
   <div class="wrap">
     <span class="eyebrow">Das Problem</span>
-    <h2>Angebote schreiben kostet mehr, als es sollte.</h2>
+    <h2>Angebote schreiben kostet mehr, als es sollte</h2>
     <p class="sub">In vielen Handwerksbetrieben verbringen erfahrene Fachleute ihre Tage damit, Positionen abzutippen, Artikel zu suchen und Preise zusammenzutragen. Der größte Teil davon ist Handarbeit, die sich jedes Mal wiederholt.</p>
     <div class="problem-layout">
       <div class="stat">
@@ -90,7 +90,7 @@
 <section id="loesung" class="bg-dark">
   <div class="wrap">
     <span class="eyebrow">Die Lösung</span>
-    <h2>LV rein. Fertig bepreistes LV raus.</h2>
+    <h2>LV rein. Fertig bepreistes LV raus</h2>
     <p class="sub">TechKalk übernimmt genau den Schritt, der heute die meiste Zeit kostet: aus einem Leistungsverzeichnis ein kalkuliertes Angebot zu machen, auf Basis Ihrer eigenen Daten.</p>
     <div class="flow">
       <div class="flow-box">
@@ -111,6 +111,27 @@
         <ul><li>GAEB X84 für die Abgabe oder Ihre Branchensoftware</li><li>Kalkulation und Artikel als CSV, Excel und DATANORM</li><li>Versandfertiges PDF-Angebot</li><li>Materialliste als Warenkorb an den Großhandel</li></ul>
       </div>
     </div>
+    <div class="lv-sheet" aria-label="Beispiel: eine LV-Position wird kalkuliert">
+      <div class="lv-head"><b>Beispiel aus einem SHK-Leistungsverzeichnis</b><span>Beispieldaten</span></div>
+      <div class="lv-pos">
+        <span class="oz">01.02.0030</span>
+        <div class="txt">Kugelhahn DN 25, Pressanschluss, mit Entleerung<small>wie Pos. 01.02.0020, jedoch DN 25</small></div>
+        <span class="qty">12,000 St</span>
+      </div>
+      <div class="lv-match">
+        <span class="oz">zugeordnet</span>
+        <div>
+          <div class="lv-art"><b>Kugelhahn Pressanschluss 28 mm, Messing, mit Entleerung</b><span class="art-nr">Art.-Nr. 4410 2810</span><span class="sure">Sicherer Treffer</span></div>
+          <dl class="lv-calc">
+            <div><dt>EK netto</dt><dd>18,40 €</dd></div>
+            <div><dt>Material +15 %</dt><dd>21,16 €</dd></div>
+            <div><dt>Montagezeit</dt><dd>0,35 h</dd></div>
+            <div><dt>Lohn à 58,00 €</dt><dd>20,30 €</dd></div>
+            <div class="ep"><dt>Einheitspreis</dt><dd>41,46 €</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
     <div class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2M15 8V2"/><path d="M18 8v5a6 6 0 0 1-12 0V8Z"/></svg><div><b>Ergänzung, kein Systemwechsel.</b> TechKalk ersetzt Ihre Handwerkersoftware nicht. Das kalkulierte LV geht als GAEB X84, Kalkulationsblatt oder DATANORM zurück in Ihre gewohnten Abläufe für Auftrag, Rechnung und Baustelle.</div></div>
   </div>
 </section>
@@ -120,8 +141,8 @@
     <div class="split">
       <div>
         <span class="eyebrow">Automatische Ausschreibungssuche</span>
-        <h2>Passende Ausschreibungen kommen zu Ihnen.</h2>
-        <p class="sub" style="margin-bottom:32px">Schluss mit dem täglichen Durchklicken von Vergabeportalen. Sie legen einmal fest, was Sie machen und wo Sie arbeiten. TechKalk sucht danach selbstständig und legt Ihnen nur die Ausschreibungen vor, die zu Ihrem Betrieb passen.</p>
+        <h2>Passende Ausschreibungen kommen zu Ihnen</h2>
+        <p class="sub">Schluss mit dem täglichen Durchklicken von Vergabeportalen. Sie legen einmal fest, was Sie machen und wo Sie arbeiten. TechKalk sucht danach selbstständig und legt Ihnen nur die Ausschreibungen vor, die zu Ihrem Betrieb passen.</p>
         <ol class="numbered">
           <li><b>Einmal einstellen</b><span>Gewerk, Leistungsbereiche und Region beziehungsweise Umkreis im Suchprofil hinterlegen. Mehrere Profile sind möglich, etwa für Heizung und Elektro oder für Trockenbau und Malerarbeiten.</span></li>
           <li><b>TechKalk sucht selbstständig</b><span>Die Software durchsucht öffentliche Bekanntmachungen aus Deutschland und der EU, darunter oeffentlichevergabe.de, TED und service.bund.de, auch Vergaben unterhalb der EU-Schwellenwerte.</span></li>
@@ -161,7 +182,7 @@
 <section id="vorteile">
   <div class="wrap">
     <span class="eyebrow">Ihre Vorteile</span>
-    <h2>Mehr Angebote mit dem Team, das Sie haben.</h2>
+    <h2>Mehr Angebote mit dem Team, das Sie haben</h2>
     <p class="sub">TechKalk nimmt Ihren Kalkulatoren die Fleißarbeit ab und lässt ihnen die Entscheidungen, auf die es ankommt.</p>
     <div class="benefits">
       <div class="benefit"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3>Stunden statt Tage pro LV</h3><p>Zuordnung, Preise und Montagezeiten stehen nach dem Import bereit. Ihr Team prüft die markierten Positionen, statt jede einzelne zu bearbeiten.</p></div></div>
@@ -282,9 +303,9 @@
         <h3>Export an Ihr Branchenprogramm</h3>
         <p>Neben GAEB X84 geht die Kalkulation als Kalkulationsblatt mit EK, Aufschlag, Zeiten, Lohn- und Materialanteil heraus. Die Artikel des Angebots gibt es als DATANORM für Ihren Artikelstamm.</p>
       </div>
-      <figure class="card" style="padding:0;overflow:hidden;margin:0">
-        <button class="shot" style="border:0;border-radius:0;box-shadow:none" data-caption="Preisanfrage aus Sicht des Lieferanten"><img src="screenshots/lieferant.webp" width="1920" height="1200" loading="lazy" alt="Seite für den Lieferanten mit Feldern für Preis, Fabrikat und Lieferzeit je Position"></button>
-        <figcaption style="padding:18px 24px 22px;font-size:14px;color:var(--muted)"><b style="color:var(--fg)">Für Ihre Lieferanten:</b> Preise, Fabrikat und Lieferzeit direkt im Browser eintragen, ohne Konto.</figcaption>
+      <figure class="card shot-card">
+        <button class="shot" data-caption="Preisanfrage aus Sicht des Lieferanten"><img src="screenshots/lieferant.webp" width="1920" height="1200" loading="lazy" alt="Seite für den Lieferanten mit Feldern für Preis, Fabrikat und Lieferzeit je Position"></button>
+        <figcaption><b>Für Ihre Lieferanten:</b> Preise, Fabrikat und Lieferzeit direkt im Browser eintragen, ohne Konto.</figcaption>
       </figure>
     </div>
   </div>
@@ -342,7 +363,7 @@
 <section id="vertrauen" class="bg-dark">
   <div class="wrap">
     <span class="eyebrow">Sicherheit und Datenschutz</span>
-    <h2>Ihre Preise sind Ihr Kapital. Wir behandeln sie so.</h2>
+    <h2>Ihre Preise sind Ihr Kapital. Wir behandeln sie so</h2>
     <p class="sub">Einkaufskonditionen und Kalkulationsvorgaben gehören zu den sensibelsten Daten eines Betriebs. TechKalk ist von Anfang an darauf ausgelegt, sie zu schützen.</p>
     <div class="trust">
       <div class="card"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Strikte Mandantentrennung</h3><p>Jede Firma sieht ausschließlich ihre eigenen Artikel, Preise, Kunden und Angebote. Die Trennung ist in jeder Abfrage verankert.</p></div>
@@ -359,7 +380,7 @@
   <div class="wrap">
     <div class="center">
       <span class="eyebrow">Preise</span>
-      <h2>Ein fester Monatspreis. Angebote inklusive.</h2>
+      <h2>Ein fester Monatspreis. Angebote inklusive</h2>
       <p class="sub">Die Ausschreibungssuche ist in jedem Paket unbegrenzt enthalten. Sie zahlen für kalkulierte Angebote: Ein Kontingent ist im Monatspreis enthalten, jedes weitere Angebot kostet einen festen Betrag. So bleibt die Rechnung planbar und passt trotzdem zu Ihrer Auslastung.</p>
     </div>
     <div class="plans">
@@ -425,7 +446,7 @@
     <blockquote>Jeder Handwerksbetrieb soll ein Leistungsverzeichnis in Stunden statt Tagen kalkulieren können, mit den eigenen Preisen und unter eigener Kontrolle.</blockquote>
     <div>
       <span class="eyebrow">Unsere Mission</span>
-      <p class="sub" style="margin-bottom:26px">Warum wir TechKalk bauen, was wir für das Handwerk erreichen wollen und nach welchen Grundsätzen wir arbeiten.</p>
+      <p class="sub">Warum wir TechKalk bauen, was wir für das Handwerk erreichen wollen und nach welchen Grundsätzen wir arbeiten.</p>
       <a class="btn outline" href="mission.html">Mission lesen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
@@ -456,7 +477,7 @@
   <div class="wrap">
     <div class="final">
       <div>
-        <h2>Sehen Sie TechKalk mit Ihrem eigenen LV.</h2>
+        <h2>Sehen Sie TechKalk mit Ihrem eigenen LV</h2>
         <p>In einer persönlichen Vorführung kalkulieren wir ein Leistungsverzeichnis aus Ihrem Betrieb. Unverbindlich und in rund 30 Minuten.</p>
       </div>
       <div class="cta">
