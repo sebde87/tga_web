@@ -12,7 +12,7 @@
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f5fd6'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='white' text-anchor='middle'%3ETK%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body id="top">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -21,7 +21,7 @@
     <a class="brand" href="#top"><span class="logo">TK</span>TechKalk</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <ul id="menu">
-      <li><a href="#problem">Problem</a></li><li><a href="#loesung">Lösung</a></li><li><a href="#ausschreibungen">Ausschreibungen</a></li><li><a href="#vorteile">Vorteile</a></li><li><a href="#neu">Neu</a></li><li><a href="#demo">Demo</a></li><li><a href="#preise">Preise</a></li><li><a href="mission.html">Mission</a></li><li><a class="btn primary" href="kontakt.html#termin">Demo-Termin buchen</a></li>
+      <li><a href="#loesung">Lösung</a></li><li><a href="#vergleich">Vergleich</a></li><li><a href="#ausschreibungen">Ausschreibungen</a></li><li><a href="#vorteile">Vorteile</a></li><li><a href="#neu">Neu</a></li><li><a href="#demo">Demo</a></li><li><a href="#preise">Preise</a></li><li><a href="mission.html">Mission</a></li><li><a class="btn primary" href="kontakt.html#termin">Demo-Termin buchen</a></li>
     </ul>
   </div>
 </nav>
@@ -30,8 +30,8 @@
 <header class="hero">
   <div class="wrap">
     <span class="kicker">Für Handwerksbetriebe aller Gewerke</span>
-    <h1>Passende Ausschreibungen finden und kalkulieren. <em>Mit Ihren Preisen</em></h1>
-    <p class="lead">TechKalk sucht öffentliche Ausschreibungen für Ihr Gewerk und Ihre Region. Jede LV-Position wird einem Artikel aus Ihrem Artikelstamm zugeordnet und mit Ihren Großhandelskonditionen und Montagezeiten bepreist. Ihr Team prüft, statt zu suchen.</p>
+    <h1>Ausschreibung gefunden, LV kalkuliert. <em>Bevor Sie im Büro sind</em></h1>
+    <p class="lead">Jeden Morgen sucht TechKalk neue öffentliche Ausschreibungen für Ihr Gewerk und Ihre Region, holt das Leistungsverzeichnis vom Vergabeportal und kalkuliert jede Position mit Ihrem Artikelstamm, Ihren Großhandelskonditionen und Montagezeiten. Ihr Team prüft und gibt als GAEB X84 ab.</p>
     <div class="cta">
       <a class="btn primary" href="#demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg> Demo-Video ansehen</a>
       <a class="btn ghost" href="kontakt.html#termin">Demo-Termin buchen</a>
@@ -136,18 +136,42 @@
   </div>
 </section>
 
+<section id="vergleich">
+  <div class="wrap">
+    <span class="eyebrow">Was nur TechKalk verbindet</span>
+    <h2>Andere finden Ausschreibungen oder kalkulieren LVs. TechKalk macht beides in einem Zug</h2>
+    <p class="sub">Ausschreibungsdienste hören bei der Bekanntmachung auf. Branchensoftware und KI-Werkzeuge fangen erst an, wenn Sie das LV hochladen. Dazwischen liegt heute Handarbeit: Unterlagen holen, Positionen zuordnen, Preise suchen. Genau diesen Schritt übernimmt TechKalk.</p>
+    <div class="compare-wrap">
+      <table class="compare">
+        <caption class="sr-only">Vergleich: wer welchen Schritt von der Ausschreibung zum Angebot übernimmt</caption>
+        <thead>
+          <tr><th scope="col">Schritt</th><th scope="col">Ausschreibungs&shy;dienste</th><th scope="col">Handwerker- und AVA-Software</th><th scope="col">KI-Kalkulations&shy;werkzeuge</th><th scope="col" class="us">TechKalk</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Passende Ausschreibungen täglich finden</th><td class="yes">ja</td><td class="no">nein</td><td class="part">teils</td><td class="us yes">ja, je Suchprofil</td></tr>
+          <tr><th scope="row">LV selbst vom Vergabeportal holen</th><td class="no">nein</td><td class="no">nein</td><td class="no">nein, Upload</td><td class="us yes">ja, über Nacht</td></tr>
+          <tr><th scope="row">Positionen Ihren Artikeln zuordnen, mit Nennweite und Leitfabrikat</th><td class="no">nein</td><td class="part">von Hand</td><td class="part">Schätzung</td><td class="us yes">ja</td></tr>
+          <tr><th scope="row">Mit Ihren Netto-Einkaufspreisen und Montagezeiten rechnen</th><td class="no">nein</td><td class="yes">ja</td><td class="part">Preisprofil</td><td class="us yes">ja, auch live per IDS</td></tr>
+          <tr><th scope="row">GAEB X84 für die Abgabe zurückgeben</th><td class="no">nein</td><td class="yes">ja</td><td class="part">meist PDF</td><td class="us yes">ja</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Stand Dezember 2026, nach den Angaben der Anbieter auf ihren Websites. Verlangt ein Portal für die Unterlagen eine Anmeldung, laden Sie das LV einmal hoch; den Rest erledigt TechKalk wie gewohnt.</p>
+  </div>
+</section>
+
 <section id="ausschreibungen">
   <div class="wrap">
     <div class="split">
       <div>
         <span class="eyebrow">Automatische Ausschreibungssuche</span>
-        <h2>Passende Ausschreibungen kommen zu Ihnen</h2>
+        <h2>Passende Ausschreibungen kommen zu Ihnen, schon kalkuliert</h2>
         <p class="sub">Schluss mit dem täglichen Durchklicken von Vergabeportalen. Sie legen einmal fest, was Sie machen und wo Sie arbeiten. TechKalk sucht danach selbstständig und legt Ihnen nur die Ausschreibungen vor, die zu Ihrem Betrieb passen.</p>
         <ol class="numbered">
           <li><b>Einmal einstellen</b><span>Gewerk, Leistungsbereiche und Region beziehungsweise Umkreis im Suchprofil hinterlegen. Mehrere Profile sind möglich, etwa für Heizung und Elektro oder für Trockenbau und Malerarbeiten.</span></li>
           <li><b>TechKalk sucht selbstständig</b><span>Die Software durchsucht öffentliche Bekanntmachungen aus Deutschland und der EU, darunter oeffentlichevergabe.de, TED und service.bund.de, auch Vergaben unterhalb der EU-Schwellenwerte.</span></li>
           <li><b>Nur Relevantes landet bei Ihnen</b><span>Treffer werden nach Ihrem Gewerk und Ihrer Region gefiltert, doppelte Meldungen zusammengeführt und mit einer nachvollziehbaren Go/No-Go-Bewertung versehen.</span></li>
-          <li><b>Mit einem Klick zur Kalkulation</b><span>Frist im Blick, Bearbeiter zuweisen und das Leistungsverzeichnis direkt in die Kalkulation übernehmen.</span></li>
+          <li><b>Über Nacht vorkalkuliert</b><span>Wo das Vergabeportal die Unterlagen herausgibt, holt TechKalk das LV selbst und kalkuliert es mit Ihren Preisen. Am Morgen steht in Ihrem Postfach, was neu ist und was es netto kostet. Aussichtslose Ausschreibungen und zu knappe Fristen werden übersprungen.</span></li>
         </ol>
       </div>
       <button class="shot" data-caption="Gefundene Ausschreibungen mit Bewertung"><img src="screenshots/tenders.webp" width="1920" height="1200" loading="lazy" alt="Von TechKalk gefundene Ausschreibungen mit Ort, Frist, Status und Bewertung"></button>
@@ -461,6 +485,7 @@
     </div>
     <div class="faq">
       <details><summary>Was kostet TechKalk?</summary><p>Ab 149&nbsp;€ im Monat bei jährlicher Zahlung. Die Ausschreibungssuche ist immer unbegrenzt enthalten, kalkulierte Angebote sind je nach Paket im Kontingent dabei, weitere kosten 19 bis 39&nbsp;€ pro Stück. Die optionale KI-Zuordnung nutzen Sie mit eigenem API-Schlüssel oder buchen sie in TechKalk nach Verbrauch dazu. Alle Pakete finden Sie unter <a href="#preise">Preise</a>.</p></details>
+      <details><summary>Holt TechKalk das Leistungsverzeichnis wirklich selbst?</summary><p>Ja, wenn das Vergabeportal die Unterlagen ohne Anmeldung herausgibt. Dann lädt TechKalk die GAEB-Datei über Nacht herunter und kalkuliert sie. Verlangt das Portal eine Registrierung, markiert TechKalk die Ausschreibung mit „LV hochladen“. Sie laden die Datei einmal hoch, die Kalkulation läuft danach genauso automatisch.</p></details>
       <details><summary>Muss ich meine bestehende Software ersetzen?</summary><p>Nein. TechKalk übernimmt die Kalkulation des Leistungsverzeichnisses und gibt das Ergebnis als GAEB X84 und PDF zurück, auf Wunsch auch als Kalkulationsblatt (CSV oder Excel) und die Artikel als DATANORM. Auftragsabwicklung, Rechnung und Baustelle bleiben in Ihrer gewohnten Handwerkersoftware.</p></details>
       <details><summary>Ist TechKalk nur für SHK und Elektro?</summary><p>Nein. TechKalk ist in der Gebäudetechnik entstanden, funktioniert aber für jedes Gewerk, das mit Leistungsverzeichnissen, Material und Arbeitszeiten kalkuliert, zum Beispiel Trockenbau, Maler, Dachdecker, Tischler oder Metallbau. Suchprofile, Artikelstamm, Leistungen und Zeitwerte richten Sie auf Ihr Gewerk ein.</p></details>
       <details><summary>Die Vergabestelle schickt nur ein PDF. Geht das auch?</summary><p>Ja. TechKalk liest Leistungsverzeichnisse auch als PDF und erkennt Ordnungszahlen, Mengen und Einheiten. Voraussetzung ist ein PDF mit Text, also kein reiner Scan. Bitte prüfen Sie die eingelesenen Positionen kurz, bevor Sie kalkulieren.</p></details>
