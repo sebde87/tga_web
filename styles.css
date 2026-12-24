@@ -313,6 +313,24 @@ h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; margin: 0 0 16px; l
 
 .note { margin-top: 40px; padding: 16px 20px; border-radius: var(--r-card); background: var(--raised); color: var(--fg-2); font-size: 15px; }
 
+/* ---------- Vergleich ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.compare-wrap { overflow-x: auto; border: 1px solid var(--line-strong); border-radius: var(--r-card); background: var(--surface); }
+.compare { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 760px; }
+.compare th, .compare td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: 0; }
+.compare thead th { font-size: 13px; font-weight: 500; color: var(--muted); background: var(--canvas); }
+.compare tbody th { font-weight: 500; color: var(--fg); width: 30%; }
+.compare td { color: var(--fg-2); }
+.compare td.no { color: var(--muted); }
+.compare td.yes::before, .compare td.part::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+.compare td.yes::before { background: var(--fg-2); }
+.compare td.part::before { border: 1.5px solid var(--fg-2); width: 5px; height: 5px; }
+.compare .us { background: rgba(31,95,214,.06); }
+.compare thead th.us { color: var(--blue); font-weight: 600; }
+.compare td.us { color: var(--fg); font-weight: 500; }
+.compare td.us.yes::before { background: var(--blue); }
+
 /* ---------- Footer ---------- */
 footer { background: var(--navy); color: var(--on-dark-3); padding: 64px 0 32px; font-size: 14px; }
 .foot { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--line-dark); }
